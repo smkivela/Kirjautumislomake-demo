@@ -3,17 +3,24 @@
 
 
 import { tarkistaSahkoposti } from "./validointi.js";
+import { tallennaVastaukset } from "./storage.js";
 
 
 
-// estää lähetyksen jos sähköposti ei ole oikeassa muodossa.
+// Tarkistaa sähköpostin ja tallentaa vastaukset, jos se on oikeassa muodossa.
 
-const lomake = document.getElementById("kyselylomake")
+const lomake = document.getElementById("kyselylomake");
 
 lomake.addEventListener("submit", (event) => {
 
+    event.preventDefault();
+
     if (!tarkistaSahkoposti(lomake)) {
-        event.preventDefault();
+        return;
     }
+
+    tallennaVastaukset(lomake);
+    alert("Ilmoittautuminen tallennettu!");
+    lomake.reset();
 
 });

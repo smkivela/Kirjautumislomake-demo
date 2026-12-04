@@ -1,10 +1,9 @@
 // VIOLETAN TEKEMÄ JS
 
-const form = document.getElementById("kyselylomake");
+// Samulin muutos: kuuntelija poistettu ja tallennus muutettu exportatuksi funktioksi,
+// jotta app.js voi tallentaa vastaukset vasta, kun sähköposti on tarkistettu.
 
-form.addEventListener("submit", function (event) {
-  event.preventDefault();
-
+export function tallennaVastaukset(form) {
   const answers = {
     nimi: form.elements.nimi.value,
     email: form.elements.email.value,
@@ -24,7 +23,4 @@ form.addEventListener("submit", function (event) {
 
   savedAnswers.push(answers);
   localStorage.setItem("kurssivastaukset", JSON.stringify(savedAnswers));
-
-  alert("Ilmoittautuminen tallennettu!");
-  form.reset();
-});
+}
