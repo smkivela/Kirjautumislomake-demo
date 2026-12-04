@@ -1,3 +1,5 @@
+// VIOLETAN TEKEMÄ JS
+
 const form = document.getElementById("kyselylomake");
 
 form.addEventListener("submit", function (event) {

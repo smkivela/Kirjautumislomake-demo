@@ -2,7 +2,7 @@
 
 
 
-import { tarkistaSahkoposti } from "./validointi";
+import { tarkistaSahkoposti } from "./validointi.js";
 
 
 
