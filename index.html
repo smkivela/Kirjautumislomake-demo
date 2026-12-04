@@ -1,11 +1,96 @@
 <!DOCTYPE html>
 <html lang="fi">
+    
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Kyselylomake</title>
+    <title>Kirjautumislomake Violeta ja Samuli. </title>
 </head>
+
+
 <body>
+
+    <!-- #1 Otsikko -->
+
+    <h1 id="otsikko">Zombien varalta -valmiuskurssi</h1>
+
+    <!-- #2 Kuvaus -->
+
+    <p id="kuvaus">Zombit tulevat, kysymys on vain milloin. Ilmoittaudu valmiuskurssille ja opi selviytymään, ennen kuin naapurisi alkaa kysellä aivojesi perään.</p>
+
+    <!-- #3 Lomake -->
+
+    <form id="kyselylomake">
+
+        <!-- #4, #4b, #10, #11 Nimi -->
+
+        <div>
+            <label id="nimisyotto" for="nimi">Nimi</label>
+            <input type="text" id="nimi" name="nimi" required minlength="2">
+            <small>Kirjoita etu- ja sukunimesi. Minimipituus on kaksi merkkiä.</small>
+        </div>
+
+        <!-- #5, #6, #10, #11 Sähköposti -->
+
+        <div>
+            <label id="emailsyotto" for="email">Sähköposti</label>
+            <input type="email" id="email" name="email" required>
+            <small>Lähetämme hälytyksen tähän osoitteeseen, kun ensimmäinen zombi havaitaan.</small>
+        </div>
+
+        <!-- #7, #8, #9, #10, #11 Ikä -->
+
+        <div>
+            <label id="ikasyotot" for="ika">Ikä</label>
+            <input type="number" id="ika" name="ika" min="12" max="99">
+            <small>Kurssille pääsee 12-99 ikäiset ihmiset.</small>
+        </div>
+
+        <!-- #12 Pudotusvalikko -->
+
+        <div>
+            <label for="pudotus">Mikä on roolisi selviytyjien ryhmässä?</label>
+            <select id="pudotus" name="rooli">
+                <option value="">Valitse rooli</option>
+                <option value="johtaja">Johtaja</option>
+                <option value="kokki">Kokki</option>
+                <option value="juoksija">Juoksija</option>
+                <option value="ovenavaaja">Taistelija</option>
+            </select>
+        </div>
+
+        <!-- #13 Radio buttonit (ryhmä name="nopeus") -->
+
+        <fieldset>
+            <legend>Kuinka nopeasti juokset?</legend>
+            <label><input type="radio" name="nopeus" value="salama"> Kuin salama</label>
+            <label><input type="radio" name="nopeus" value="kohtuullinen"> Kohtuullisesti, jos on pakko</label>
+            <label><input type="radio" name="nopeus" value="hidas"> Zombit ovat nopeampia</label>
+        </fieldset>
+
+        <!-- #14 Valintaruudut, jokaisella value -->
+
+        <fieldset>
+            <legend>Mitä ottaisit mukaan? (valitse yksi tai useampi)</legend>
+            <label><input type="checkbox" name="varusteet" value="taskulamppu"> Taskulamppu</label>
+            <label><input type="checkbox" name="varusteet" value="sailykkeet"> Säilykkeet ja purkinavaaja</label>
+            <label><input type="checkbox" name="varusteet" value="ensiapu"> Ensiapulaukku</label>
+            <label><input type="checkbox" name="varusteet" value="laturi"> Puhelimen laturi</label>
+            <label><input type="checkbox" name="varusteet" value="kumiankka"> Kumiankka.</label>
+        </fieldset>
+
+        <!-- #15 Lisäkommentit -->
+
+        <div>
+            <label for="kommentit">Lisäkommentit</label>
+            <textarea id="kommentit" name="kommentit" rows="4" placeholder="Esim. erityistaidot tai paras piilopaikkasi"></textarea>
+        </div>
+
+        <!-- #16 Lähetä-painike -->
+
+        <button type="submit" id="laheta">Ilmoittaudu kurssille</button>
+
+    </form>
 
 </body>
 </html>
